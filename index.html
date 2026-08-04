@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пластиковые окна под ключ — с гарантией 5 лет</title>
+<meta name="description" content="Пластиковые окна под ключ с гарантией 5 лет. Демонтаж, монтаж и вывоз мусора за 1 день. Москитные сетки в подарок.">
+
+<!-- Google Fonts: Fraunces — заголовки (тёплый, характерный serif, не дефолтный bold-grotesk),
+     Inter — текст интерфейса -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+
+<!-- ==========================================================================
+     ЭТАП 1 — БЛОК 1: HERO SECTION
+     ========================================================================== -->
+<section class="hero" id="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__dotgrid" aria-hidden="true"></div>
+
+  <div class="container hero__grid">
+
+    <!-- ---------- Текстовая колонка ---------- -->
+    <div class="hero__content">
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Пластиковые окна премиум-класса</span>
+
+      <h1 class="hero__title">
+        Пластиковые окна под ключ<br>
+        с гарантией <span class="hero__title-accent">5 лет</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        Демонтаж старых рам, монтаж новых и вывоз мусора — в течение одного дня. При оформлении заказа
+        предоставляется скидка, в стоимость включены <strong>москитные сетки</strong>.
+      </p>
+
+      <div class="hero__actions">
+        <button class="btn btn--primary" id="ctaMain" data-scroll-target="#next-section">
+          Рассчитать стоимость
+          <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <ul class="hero__trust" aria-label="Наши преимущества">
+          <li>
+            <span class="hero__trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Гарантия 5 лет
+          </li>
+          <li>
+            <span class="hero__trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Монтаж за 1 день
+          </li>
+          <li>
+            <span class="hero__trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Замер — бесплатно
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ---------- Визуальная колонка: слайдер "До / После" ---------- -->
+    <div class="hero__visual">
+
+      <!-- Sales tooltip: слайдер -->
+      <div class="sales-badge-wrap">
+        <button class="sales-badge" type="button" id="badgeSlider" data-tooltip="tooltipSlider" aria-expanded="false">
+          <span class="sales-badge__icon">🔥</span>
+          <span>Продающая фишка</span>
+        </button>
+        <div class="sales-tooltip" id="tooltipSlider" role="tooltip">
+          🔥 Эта фишка визуально продаёт результат. Клиент видит контраст и понимает, за что платит. Работает лучше обычных фото.
+        </div>
+      </div>
+
+      <div class="ba-slider" id="baSlider">
+        <div class="ba-slider__frame" id="baFrame">
+
+          <!-- TODO: заменить на реальное фото "ПОСЛЕ" (готовое установленное окно клиента) -->
+          <img
+            class="ba-slider__img ba-slider__img--after"
+            src="https://placehold.co/900x1000/1b1d23/e8c766?font=montserrat&text=%D0%9F%D0%9E%D0%A1%D0%9B%D0%95%0A%D0%9D%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%BE%D0%BA%D0%BD%D0%BE"
+            alt="Установленное новое пластиковое окно"
+            width="900" height="1000"
+            decoding="async"
+            fetchpriority="high"
+            draggable="false">
+
+          <!-- Обрезаемый слой с фото "ДО" -->
+          <div class="ba-slider__clip" id="baClip">
+            <!-- TODO: заменить на реальное фото "ДО" (старая деревянная рама) -->
+            <img
+              class="ba-slider__img ba-slider__img--before"
+              src="https://placehold.co/900x1000/2a2c33/8a8f9c?font=montserrat&text=%D0%94%D0%9E%0A%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F%20%D1%80%D0%B0%D0%BC%D0%B0"
+              alt="Старая деревянная рама"
+              width="900" height="1000"
+              decoding="async"
+              draggable="false">
+          </div>
+
+          <span class="ba-slider__tag ba-slider__tag--before">До</span>
+          <span class="ba-slider__tag ba-slider__tag--after">После</span>
+
+          <!-- Разделительная линия и рукоятка -->
+          <div class="ba-slider__line" id="baLine">
+            <div class="ba-slider__handle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <input
+          type="range" min="0" max="100" value="50"
+          class="ba-slider__range" id="baRange"
+          aria-label="Переместите ползунок, чтобы сравнить состояние «до» и «после»">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ЭТАП 2 — БЛОК 4: ПОШАГОВЫЙ КВИЗ-КАЛЬКУЛЯТОР СТОИМОСТИ
+     4 шага: площадь → профиль → стеклопакет → форма захвата (телефон)
+     ========================================================================== -->
+<section class="quiz" id="next-section">
+  <div class="quiz__glow" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <div class="quiz__intro" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Расчёт стоимости</span>
+      <h2 class="quiz__title">Узнайте цену за 30 секунд</h2>
+      <p class="quiz__subtitle">4 коротких шага — и вы получите ориентировочную стоимость ваших окон.</p>
+    </div>
+
+    <div class="quiz__card-wrap" data-reveal>
+
+      <!-- Sales tooltip: геймификация квиза -->
+      <div class="sales-badge-wrap">
+        <button class="sales-badge" type="button" id="badgeQuiz" data-tooltip="tooltipQuiz" aria-expanded="false">
+          <span class="sales-badge__icon">💡</span>
+          <span>Продающая фишка</span>
+        </button>
+        <div class="sales-tooltip" id="tooltipQuiz" role="tooltip">
+          💡 Геймификация. Пошаговые вопросы не пугают клиента. Такая механика даёт в 3–4 раза больше заявок, чем обычная открытая форма на сайте.
+        </div>
+      </div>
+
+      <div class="quiz__card">
+
+        <!-- Степпер: 4 пронумерованных шага -->
+        <div class="quiz__progress" id="quizProgress" role="list" aria-label="Прогресс расчёта">
+          <div class="quiz__progress-step is-active" data-progress-step="1" role="listitem">
+            <span class="quiz__progress-dot"><span>1</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="quiz__progress-line"></span>
+          </div>
+          <div class="quiz__progress-step" data-progress-step="2" role="listitem">
+            <span class="quiz__progress-dot"><span>2</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="quiz__progress-line"></span>
+          </div>
+          <div class="quiz__progress-step" data-progress-step="3" role="listitem">
+            <span class="quiz__progress-dot"><span>3</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="quiz__progress-line"></span>
+          </div>
+          <div class="quiz__progress-step" data-progress-step="4" role="listitem">
+            <span class="quiz__progress-dot"><span>4</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <span class="sr-only" id="quizProgressLabel" aria-live="polite">Шаг 1 из 4</span>
+        </div>
+
+        <!-- Шаги -->
+        <div class="quiz__steps" id="quizSteps">
+
+          <!-- ---------- Шаг 1: Площадь ---------- -->
+          <div class="quiz__step is-active" data-step="1">
+            <h3 class="quiz__step-title">Какая площадь остекления?</h3>
+            <p class="quiz__step-hint">Укажите приблизительную суммарную площадь окон — точный замер выполняется мастером</p>
+
+            <div class="quiz__area">
+              <span class="quiz__area-number">
+                <input
+                  type="number" min="1" max="40" value="6" inputmode="numeric"
+                  class="quiz__area-value quiz__area-value--input" id="quizAreaValue"
+                  aria-label="Площадь остекления в квадратных метрах — можно ввести вручную">
+              </span>
+              <span class="quiz__area-unit">м²</span>
+            </div>
+
+            <div class="quiz__range-wrap">
+              <input
+                type="range" min="1" max="40" value="6" step="any"
+                class="quiz__range" id="quizAreaRange"
+                aria-label="Площадь остекления в квадратных метрах">
+              <div class="quiz__range-tooltip" id="quizAreaTooltip" aria-hidden="true">6 м²</div>
+            </div>
+            <div class="quiz__range-scale">
+              <span>1 м²</span>
+              <span>40 м²</span>
+            </div>
+          </div>
+
+          <!-- ---------- Шаг 2: Фактура ---------- -->
+          <div class="quiz__step" data-step="2">
+            <h3 class="quiz__step-title">Выберите тип профиля</h3>
+            <p class="quiz__step-hint">Выбор можно изменить при замере</p>
+
+            <div class="quiz__options" id="quizTextureOptions" role="radiogroup" aria-label="Тип профиля">
+              <button type="button" class="quiz__option" data-group="texture" data-value="mat">
+                <span class="quiz__option-swatch quiz__option-swatch--mat" aria-hidden="true"></span>
+                <span class="quiz__option-label">Эконом (3-камерный)</span>
+                <span class="quiz__option-check" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="quiz__option" data-group="texture" data-value="glossy">
+                <span class="quiz__option-swatch quiz__option-swatch--glossy" aria-hidden="true"></span>
+                <span class="quiz__option-label">Стандарт (5-камерный)</span>
+                <span class="quiz__option-check" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="quiz__option" data-group="texture" data-value="satin">
+                <span class="quiz__option-swatch quiz__option-swatch--satin" aria-hidden="true"></span>
+                <span class="quiz__option-label">Премиум (REHAU/KBE)</span>
+                <span class="quiz__option-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <p class="quiz__validation" id="quizTextureValidation">Выберите один из вариантов, чтобы продолжить</p>
+          </div>
+
+          <!-- ---------- Шаг 3: Освещение ---------- -->
+          <div class="quiz__step" data-step="3">
+            <h3 class="quiz__step-title">Какой стеклопакет нужен?</h3>
+            <p class="quiz__step-hint">Влияет на итоговую стоимость и теплоизоляцию</p>
+
+            <div class="quiz__options" id="quizLightingOptions" role="radiogroup" aria-label="Тип стеклопакета">
+              <button type="button" class="quiz__option" data-group="lighting" data-value="chandelier">
+                <span class="quiz__option-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 12H20" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                <span class="quiz__option-label">Однокамерный</span>
+                <span class="quiz__option-check" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="quiz__option" data-group="lighting" data-value="spots">
+                <span class="quiz__option-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.3H20M4 14.7H20" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                <span class="quiz__option-label">Двухкамерный</span>
+                <span class="quiz__option-check" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="quiz__option" data-group="lighting" data-value="lines">
+                <span class="quiz__option-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.3H20M4 14.7H20" stroke="currentColor" stroke-width="1.6"/><path d="M7 4V20" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg>
+                </span>
+                <span class="quiz__option-label">Энергосберегающий</span>
+                <span class="quiz__option-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <p class="quiz__validation" id="quizLightingValidation">Выберите один из вариантов, чтобы продолжить</p>
+          </div>
+
+          <!-- ---------- Шаг 4: Форма захвата ---------- -->
+          <div class="quiz__step" data-step="4">
+            <div class="quiz__result">
+              <span class="quiz__result-caption">Ваш ориентировочный расчёт</span>
+              <span class="quiz__result-value" id="quizResultValue">0 ₽</span>
+              <div class="quiz__recap" id="quizRecap" aria-hidden="true"></div>
+            </div>
+
+            <h3 class="quiz__step-title quiz__step-title--lock">
+              Расчёт готов. Укажите номер телефона, чтобы получить стоимость и закрепить москитные сетки в подарок
+            </h3>
+
+            <form id="quizForm" class="quiz__form" novalidate>
+              <div class="quiz__phone-field">
+                <!-- Sales tooltip: триггер потери -->
+                <div class="sales-badge-wrap sales-badge-wrap--inline">
+                  <button class="sales-badge" type="button" id="badgePhone" data-tooltip="tooltipPhone" aria-expanded="false">
+                    <span class="sales-badge__icon">🔥</span>
+                    <span>Продающая фишка</span>
+                  </button>
+                  <div class="sales-tooltip sales-tooltip--up" id="tooltipPhone" role="tooltip">
+                    🔥 Триггер потери. Клиент уже потратил время на ответы, ему хочется узнать результат — поэтому конверсия в оставленный номер здесь максимальная.
+                  </div>
+                </div>
+
+                <label class="quiz__label" for="quizPhone">Номер телефона</label>
+                <input
+                  class="quiz__input" type="tel" id="quizPhone" name="phone"
+                  placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel">
+                <p class="quiz__validation" id="quizPhoneValidation">Проверьте номер телефона</p>
+              </div>
+
+              <button class="btn btn--primary quiz__submit" type="submit" id="quizSubmit">
+                <span class="quiz__submit-content">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.19 21.09h1.16c.33 0 .49-.16.49-.49 0-.87.33-1.19.5-1.19.16 0 .33 0 .66.5.66 1 1.16 1.5 2.16 1.5h2c.5 0 .84-.34.84-.84 0-.34-.17-.84-.84-1.5-.5-.66-1.34-1.66-1.5-2.16-.17-.34-.17-.5.16-1 .5-.66 1.34-1.66 1.66-2.33.34-.66.5-1.16-.16-1.5h-2c-.34 0-.5.17-.66.5 0 0-.84 1.66-2 2.83-.34.34-.5.5-.67.5-.16 0-.33-.16-.33-.5v-2.33c0-.5-.17-.66-.5-.66h-1.83c-.34 0-.5.16-.5.33s.16.17.33.34c.17.16.34.5.34.83v1.66c0 .5-.17.66-.34.66-.33 0-.83-.5-1.33-1.5-.66-1.16-1.16-2.5-1.16-2.5-.17-.33-.33-.5-.66-.5H6.53c-.5 0-.5.34-.33.67 0 0 1.5 3.66 3.33 5.49 1.5 1.66 3.16 1.66 3.66 1.66z"/>
+                  </svg>
+                  <span>Получить расчёт в ВК</span>
+                </span>
+                <span class="quiz__submit-spinner" aria-hidden="true"></span>
+                <span class="quiz__submit-success">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Заявка отправлена</span>
+                </span>
+              </button>
+
+              <p class="quiz__note" id="quizSuccessNote">Мы свяжемся с вами в ВК в течение 15 минут и закрепим скидку.</p>
+              <p class="quiz__disclaimer">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Расчёт ориентировочный — точная цена определяется на бесплатном замере.</p>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Навигация: скрывается на 4-м шаге (там своя кнопка отправки) -->
+        <div class="quiz__nav" id="quizNav">
+          <button class="btn btn--ghost quiz__nav-btn quiz__nav-btn--back" type="button" id="quizBack">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Назад
+          </button>
+          <button class="btn btn--primary quiz__nav-btn quiz__nav-btn--next" type="button" id="quizNext">
+            Далее
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ЭТАП 2 — БЛОК: ПРОЗРАЧНЫЙ ПРОЦЕСС ("КАК МЫ РАБОТАЕМ")
+     Снимает главный страх перед ремонтом — неизвестность и грязь. 4 шага от
+     заявки до готовых окон, с акцентом именно на то, что обычно пугает:
+     нет пыли (чистый монтаж с пылесозом), нет ожидания недели (1 день),
+     нет "развода на месте" (цена фиксируется на замере, а не меняется потом).
+     Дорабатано сверх исходного брифа: добавлен явный тайминг на каждом шаге
+     (жизнь "по фактам", не абстрактно) и итоговая плашка-гарантия под всей
+     цепочкой — она закрывает главное возражение "а вдруг там доплата".
+     ========================================================================== -->
+<section class="process" id="process">
+  <div class="process__glow" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <div class="process__intro" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Как мы работаем</span>
+      <h2 class="process__title">Прозрачный процесс работы</h2>
+      <p class="process__subtitle">От заявки до готового результата — четыре последовательных этапа. Стоимость фиксируется заранее, уборка после монтажа не требуется.</p>
+    </div>
+
+    <div class="process__wrap">
+
+      <!-- Sales tooltip -->
+      <div class="sales-badge-wrap">
+        <button class="sales-badge" type="button" id="badgeProcess" data-tooltip="tooltipProcess" aria-expanded="false">
+          <span class="sales-badge__icon">🎯</span>
+          <span>Продающая фишка</span>
+        </button>
+        <div class="sales-tooltip" id="tooltipProcess" role="tooltip">
+          🎯 Пошаговый таймлайн снимает главный страх перед ремонтом — неизвестность. Явные сроки на каждом шаге и итоговая гарантия внизу отвечают на возражение "а вдруг цену поднимут после замера" ещё до того, как клиент успел его сформулировать.
+        </div>
+      </div>
+
+      <ol class="process__steps">
+
+        <li class="process__step" data-reveal>
+          <div class="process__step-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6.5C4 5.67 4.67 5 5.5 5h13c.83 0 1.5.67 1.5 1.5v11c0 .83-.67 1.5-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-11Z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M5 7l7 5.5L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="process__step-num">01</span>
+          <h3 class="process__step-title">Оставляете заявку</h3>
+          <p class="process__step-text">Через калькулятор выше или короткую форму ниже — заполнение занимает около 30 секунд.</p>
+          <span class="process__step-time">~30 секунд</span>
+        </li>
+
+        <li class="process__step" data-reveal>
+          <div class="process__step-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span class="process__step-num">02</span>
+          <h3 class="process__step-title">Бесплатный замер и точная смета</h3>
+          <p class="process__step-text">Мастер выезжает в удобное для вас время, выполняет замер и называет итоговую стоимость, которая не меняется в дальнейшем.</p>
+          <span class="process__step-time">На следующий день</span>
+        </li>
+
+        <li class="process__step" data-reveal>
+          <div class="process__step-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9 13v3a3 3 0 0 0 3 3h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M17 15l2 2 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="process__step-num">03</span>
+          <h3 class="process__step-title">Демонтаж и монтаж за 1 день</h3>
+          <p class="process__step-text">Снимаем старые рамы, ставим новые окна, вывозим весь строительный мусор — после нас не нужно делать уборку.</p>
+          <span class="process__step-time">2–4 часа на комнату</span>
+        </li>
+
+        <li class="process__step" data-reveal>
+          <div class="process__step-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="process__step-num">04</span>
+          <h3 class="process__step-title">Принимаете выполненную работу</h3>
+          <p class="process__step-text">Проверяем результат вместе с вами и выдаём гарантийный талон на месте, в день монтажа.</p>
+          <span class="process__step-time">Гарантия 10 лет</span>
+        </li>
+
+      </ol>
+
+      <div class="process__guarantee" data-reveal>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p><strong>Цена не меняется после замера.</strong> Смета фиксируется до начала монтажа: итоговая сумма к оплате соответствует изначально согласованной, без дополнительных начислений.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ЭТАП 3 — БЛОК 5: ГАЛЕРЕЯ ВЫПОЛНЕННЫХ РАБОТ (ПОРТФОЛИО)
+     Desktop — masonry-грид (CSS columns) с одной крупной карточкой во всю
+     ширину сверху. Mobile — горизонтальный свайп-слайдер (scroll-snap,
+     без JS-библиотек). На каждом фото — плашки-теги с параметрами работы.
+     ========================================================================== -->
+<section class="gallery" id="gallery">
+  <div class="section-seam" aria-hidden="true"></div>
+  <div class="gallery__glow" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <div class="gallery__intro" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Портфолио</span>
+      <h2 class="gallery__title">Галерея выполненных работ</h2>
+      <p class="gallery__subtitle">Более 200 объектов за 3 года. На каждом фото — параметры конкретной работы.</p>
+    </div>
+
+    <div class="gallery__wrap">
+
+      <!-- Sales tooltip: плашки-теги на фото -->
+      <div class="sales-badge-wrap">
+        <button class="sales-badge" type="button" id="badgeGallery" data-tooltip="tooltipGallery" aria-expanded="false">
+          <span class="sales-badge__icon">🎯</span>
+          <span>Продающая фишка</span>
+        </button>
+        <div class="sales-tooltip" id="tooltipGallery" role="tooltip">
+          🎯 Плашки-теги прямо на фото («15 м²», «Сатин», «Световые линии») показывают экспертность без лишних слов и помогают клиенту примерить результат на свою квартиру — он ищет похожую площадь и сразу видит цену вопроса.
+        </div>
+      </div>
+
+      <div class="gallery__grid" id="galleryGrid">
+
+        <article class="gallery__card gallery__card--featured">
+          <img class="gallery__img" loading="lazy" decoding="async" width="1600" height="700"
+            src="https://placehold.co/1600x700/20242e/aab6c9?font=montserrat&text=%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B0%D1%8F%0A4%20%D0%BE%D0%BA%D0%BD%D0%B0"
+            alt="Остекление гостиной, 4 окна">
+          <div class="gallery__scrim" aria-hidden="true"></div>
+          <div class="gallery__tags">
+            <span class="gallery__tag">4 окна</span>
+            <span class="gallery__tag">Премиум</span>
+            <span class="gallery__tag">Энергосберегающий</span>
+          </div>
+        </article>
+
+        <article class="gallery__card">
+          <img class="gallery__img" loading="lazy" decoding="async" width="700" height="700"
+            src="https://placehold.co/700x700/1c2028/aab6c9?font=montserrat&text=%D0%A1%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8F%0A2%20%D0%BE%D0%BA%D0%BD%D0%B0"
+            alt="Остекление спальни, 2 окна">
+          <div class="gallery__scrim" aria-hidden="true"></div>
+          <div class="gallery__tags">
+            <span class="gallery__tag">2 окна</span>
+            <span class="gallery__tag">Стандарт</span>
+            <span class="gallery__tag">Двухкамерный</span>
+          </div>
+        </article>
+
+        <article class="gallery__card">
+          <img class="gallery__img" loading="lazy" decoding="async" width="700" height="900"
+            src="https://placehold.co/700x900/1c2028/aab6c9?font=montserrat&text=%D0%91%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD%0A1%20%D0%BE%D0%BA%D0%BD%D0%BE"
+            alt="Остекление балкона, 1 окно">
+          <div class="gallery__scrim" aria-hidden="true"></div>
+          <div class="gallery__tags">
+            <span class="gallery__tag">1 окно</span>
+            <span class="gallery__tag">Эконом</span>
+            <span class="gallery__tag">Однокамерный</span>
+          </div>
+        </article>
+
+        <article class="gallery__card">
+          <img class="gallery__img" loading="lazy" decoding="async" width="700" height="700"
+            src="https://placehold.co/700x700/23272f/f2a93f?font=montserrat&text=%D0%9A%D1%83%D1%85%D0%BD%D1%8F%0A2%20%D0%BE%D0%BA%D0%BD%D0%B0"
+            alt="Остекление кухни, 2 окна">
+          <div class="gallery__scrim" aria-hidden="true"></div>
+          <div class="gallery__tags">
+            <span class="gallery__tag">2 окна</span>
+            <span class="gallery__tag">Стандарт</span>
+            <span class="gallery__tag">Двухкамерный</span>
+          </div>
+        </article>
+
+        <article class="gallery__card">
+          <img class="gallery__img" loading="lazy" decoding="async" width="700" height="900"
+            src="https://placehold.co/700x900/23272f/f2a93f?font=montserrat&text=%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%0A3%20%D0%BE%D0%BA%D0%BD%D0%B0"
+            alt="Остекление детской, 3 окна">
+          <div class="gallery__scrim" aria-hidden="true"></div>
+          <div class="gallery__tags">
+            <span class="gallery__tag">3 окна</span>
+            <span class="gallery__tag">Премиум</span>
+            <span class="gallery__tag">Энергосберегающий</span>
+          </div>
+        </article>
+
+        <article class="gallery__card">
+          <img class="gallery__img" loading="lazy" decoding="async" width="700" height="700"
+            src="https://placehold.co/700x700/1c2028/aab6c9?font=montserrat&text=%D0%9E%D1%84%D0%B8%D1%81%0A6%20%D0%BE%D0%BA%D0%BE%D0%BD"
+            alt="Остекление офиса, 6 окон">
+          <div class="gallery__scrim" aria-hidden="true"></div>
+          <div class="gallery__tags">
+            <span class="gallery__tag">6 окон</span>
+            <span class="gallery__tag">Стандарт</span>
+            <span class="gallery__tag">Однокамерный</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Точки-индикаторы свайпа — видны только на мобильном, дублируют scroll-snap -->
+      <div class="gallery__dots" id="galleryDots" aria-hidden="true">
+        <span class="gallery__dot is-active"></span>
+        <span class="gallery__dot"></span>
+        <span class="gallery__dot"></span>
+        <span class="gallery__dot"></span>
+        <span class="gallery__dot"></span>
+        <span class="gallery__dot"></span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ЭТАП 2 — БЛОК: СОЦИАЛЬНОЕ ДОКАЗАТЕЛЬСТВО (ОТЗЫВЫ)
+     Слева — стилизованные "скриншоты" переписки из ВКонтакте/MAX (чистая
+     HTML/CSS имитация чата, без внешних картинок — узнаваемый паттерн живого
+     сообщения без вылизанного "печатного" текста). Справа — живой виджет
+     отзывов Яндекс.Карт в декоративной рамке под общую тёмную тему сайта:
+     сам iframe у Яндекса всегда белый и это не обойти, поэтому вокруг него
+     сделана "оправа" (шапка с рейтингом, тёплое свечение, паспарту), чтобы
+     белый прямоугольник читался как встроенный виджет, а не чужеродная вставка.
+     ========================================================================== -->
+<section class="reviews" id="reviews">
+  <div class="section-seam" aria-hidden="true"></div>
+  <div class="reviews__glow" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <div class="reviews__intro" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Отзывы</span>
+      <h2 class="reviews__title">Отзывы клиентов</h2>
+      <p class="reviews__subtitle">Сообщения клиентов и отзывы с Яндекс.Карт приведены без редактирования.</p>
+    </div>
+
+    <div class="reviews__wrap">
+
+      <!-- Sales tooltip -->
+      <div class="sales-badge-wrap">
+        <button class="sales-badge" type="button" id="badgeReviews" data-tooltip="tooltipReviews" aria-expanded="false">
+          <span class="sales-badge__icon">🎯</span>
+          <span>Продающая фишка</span>
+        </button>
+        <div class="sales-tooltip" id="tooltipReviews" role="tooltip">
+          🎯 Скриншоты переписки вызывают в разы больше доверия, чем ровный печатный текст — мозг считывает их как "настоящие", а не написанные под заказ. Виджет Яндекс.Карт рядом добавляет второй, независимый источник — клиент видит, что отзывы можно проверить прямо на карте.
+        </div>
+      </div>
+
+      <div class="reviews__grid">
+
+        <!-- Колонка со "скриншотами" мессенджеров -->
+        <div class="reviews__chats">
+
+          <div class="chat-card chat-card--vk" data-reveal>
+            <div class="chat-card__head">
+              <div class="chat-card__avatar" aria-hidden="true">М</div>
+              <div class="chat-card__who">
+                <span class="chat-card__name">Марина К.</span>
+                <span class="chat-card__status">была в сети недавно</span>
+              </div>
+              <img class="chat-card__app-icon" src="icons/icon-vk-blue.png" width="20" height="20" alt="" aria-hidden="true" loading="lazy">
+            </div>
+            <div class="chat-card__body">
+              <div class="chat-card__bubble">
+                Здравствуйте! Хотела сказать спасибо бригаде — приехали день в день, всё аккуратно, мусор весь вывезли сами. Окна ровные, монтажная пена нигде не видна 🤍&nbsp;
+                <span class="chat-card__meta">14:07 <svg width="14" height="10" viewBox="0 0 16 11" fill="none" aria-hidden="true"><path d="M1 5.5L5 9.5L11 1.5" stroke="#4c9fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5.5L9 9.5L15 1.5" stroke="#4c9fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="chat-card__bubble">
+                Уже вторую комнату у вас заказываю, друзьям тоже посоветовала 👍&nbsp;
+                <span class="chat-card__meta">14:08 <svg width="14" height="10" viewBox="0 0 16 11" fill="none" aria-hidden="true"><path d="M1 5.5L5 9.5L11 1.5" stroke="#4c9fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5.5L9 9.5L15 1.5" stroke="#4c9fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-card chat-card--max" data-reveal>
+            <div class="chat-card__head">
+              <div class="chat-card__avatar chat-card__avatar--max" aria-hidden="true">Д</div>
+              <div class="chat-card__who">
+                <span class="chat-card__name">Дмитрий</span>
+                <span class="chat-card__status">в сети</span>
+              </div>
+              <img class="chat-card__app-icon chat-card__app-icon--max" src="icons/icon-max-white.png" width="20" height="20" alt="" aria-hidden="true" loading="lazy">
+            </div>
+            <div class="chat-card__body">
+              <div class="chat-card__bubble chat-card__bubble--max">
+                Ребят, заказывал 6 окон премиум-профиля в офис. Цена совпала с той, что квиз на сайте посчитал день в день, никаких доплат по факту не было
+                <span class="chat-card__meta">19:42</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews__stat-strip" data-reveal>
+            <div class="reviews__stat">
+              <span class="reviews__stat-num">4.9</span>
+              <span class="reviews__stat-stars" aria-hidden="true">★★★★★</span>
+              <span class="reviews__stat-label">средний рейтинг</span>
+            </div>
+            <div class="reviews__stat">
+              <span class="reviews__stat-num">200+</span>
+              <span class="reviews__stat-label">установленных окон</span>
+            </div>
+            <div class="reviews__stat">
+              <span class="reviews__stat-num">0</span>
+              <span class="reviews__stat-label">жалоб на срок монтажа</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Колонка с виджетом Яндекс.Карт -->
+        <div class="reviews__map-col" data-reveal>
+          <div class="map-widget">
+            <div class="map-widget__head">
+              <svg class="map-widget__logo" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#FFDB4D"/>
+                <path d="M13.5 6.5c-2.2 0-3.8 1.5-3.8 3.9 0 1.7.8 2.9 2 3.6l-2.3 3.9h2l2-3.5h1v3.5h1.8V6.5h-2.7zm.9 5.9h-.9c-1.1 0-1.8-.7-1.8-2 0-1.3.7-2 1.8-2h.9v4z" fill="#1a1a1a"/>
+              </svg>
+              <div class="map-widget__head-text">
+                <span class="map-widget__title">Отзывы на Яндекс.Картах</span>
+                <span class="map-widget__rating"><strong>4.9</strong> · 200+ оценок</span>
+              </div>
+              <a class="map-widget__link" href="https://yandex.ru/maps/org/aleksandrovskiy_passazh/1120729966/reviews/?ll=59.959410%2C57.908117&z=16" target="_blank" rel="noopener">Все отзывы →</a>
+            </div>
+            <div class="map-widget__frame">
+              <iframe
+                class="map-widget__iframe"
+                src="https://yandex.ru/maps-reviews-widget/1120729966?comments"
+                title="Отзывы клиентов на Яндекс.Картах"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ЭТАП 2 — БЛОК: FAQ (ЧАСТЫЕ ВОПРОСЫ)
+     Компактный аккордеон вместо простыни текста или отдельной страницы —
+     все ответы физически на лендинге (не теряем SEO-вес темы и не уводим
+     человека со страницы прямо перед формой), но по умолчанию видны только
+     вопросы: 2 колонки на desktop дают тот же объём информации вдвое короче
+     по высоте страницы, чем один столбец. Раскрытие — кнопка + класс
+     .is-open (см. initFaqAccordion в script.js), а не нативный
+     <details>/<summary>: анимация [open] в некоторых браузерах срабатывала
+     через раз, JS-переключение класса работает предсказуемо везде. Высота
+     анимируется тем же CSS grid-trick (grid-template-rows: 0fr → 1fr),
+     поэтому соседние вопросы не дёргаются скачком.
+     ========================================================================== -->
+<section class="faq" id="faq">
+  <div class="section-seam" aria-hidden="true"></div>
+  <div class="faq__glow" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <div class="faq__intro" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Вопрос-ответ</span>
+      <h2 class="faq__title">Частые вопросы</h2>
+      <p class="faq__subtitle">Если ответ на ваш вопрос отсутствует, напишите нам в <a href="https://vk.com/" target="_blank" rel="noopener">сообщество ВКонтакте</a>.</p>
+    </div>
+
+    <div class="faq__grid" data-reveal>
+
+      <div class="faq__item">
+        <button type="button" class="faq__question" aria-expanded="false">
+          <span>Сколько по времени занимает монтаж?</span>
+          <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq__answer"><div class="faq__answer-inner"><p>В среднем демонтаж старой рамы и монтаж нового окна занимает 2–3 часа на окно; для большинства квартир работа выполняется за один визит в течение одного дня. Точная продолжительность зависит от количества окон и уточняется при замере.</p></div></div>
+      </div>
+
+      <div class="faq__item">
+        <button type="button" class="faq__question" aria-expanded="false">
+          <span>Демонтаж старых окон и вывоз мусора входят в стоимость?</span>
+          <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq__answer"><div class="faq__answer-inner"><p>Да, демонтаж старых рам и вывоз строительного мусора включены в стоимость по умолчанию и не требуют отдельной оплаты. Бригада увозит весь мусор в день монтажа — уборку делать не придётся.</p></div></div>
+      </div>
+
+      <div class="faq__item">
+        <button type="button" class="faq__question" aria-expanded="false">
+          <span>Нужно ли освобождать подоконники перед приездом бригады?</span>
+          <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq__answer"><div class="faq__answer-inner"><p>Мебель полностью выносить не требуется: достаточно освободить подоконники и отодвинуть крупные предметы от окна — для защиты пола и мебели используется плёнка, которую привозит бригада. Рекомендуется заранее убрать шторы и мелкие предметы с подоконника.</p></div></div>
+      </div>
+
+      <div class="faq__item">
+        <button type="button" class="faq__question" aria-expanded="false">
+          <span>В чём разница между эконом- и премиум-профилем?</span>
+          <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq__answer"><div class="faq__answer-inner"><p>Эконом-профиль (3 камеры) подходит для помещений без высоких требований к теплоизоляции — балконы, лоджии, нежилые помещения. Премиум-профиль (5+ камер, бренды REHAU/KBE) даёт заметно лучшую теплоизоляцию и звукоизоляцию — рекомендуется для спален и жилых комнат в холодном климате.</p></div></div>
+      </div>
+
+      <div class="faq__item">
+        <button type="button" class="faq__question" aria-expanded="false">
+          <span>Что если цена на замере окажется выше расчёта на сайте?</span>
+          <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq__answer"><div class="faq__answer-inner"><p>Расчёт на сайте носит ориентировочный характер. Итоговая стоимость определяется на бесплатном замере и после этого не изменяется. Расхождение с предварительным расчётом обычно минимально, поскольку калькулятор уже учитывает площадь остекления, тип профиля и вид стеклопакета.</p></div></div>
+      </div>
+
+      <div class="faq__item">
+        <button type="button" class="faq__question" aria-expanded="false">
+          <span>Какая гарантия на окна и монтаж?</span>
+          <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq__answer"><div class="faq__answer-inner"><p>Гарантия составляет 5 лет и распространяется на профиль, фурнитуру и на выполненные монтажные работы. Гарантийный талон выдаётся в день монтажа; при обнаружении недостатков устранение выполняется бесплатно.</p></div></div>
+      </div>
+
+      <div class="faq__item">
+        <button type="button" class="faq__question" aria-expanded="false">
+          <span>Как оплата — сразу всю сумму?</span>
+          <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq__answer"><div class="faq__answer-inner"><p>Оплата производится в два этапа: после замера вносится аванс на материал, оставшаяся сумма — по факту приёмки выполненной работы.</p></div></div>
+      </div>
+
+      <div class="faq__item">
+        <button type="button" class="faq__question" aria-expanded="false">
+          <span>Работаете в выходные и вечером?</span>
+          <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq__answer"><div class="faq__answer-inner"><p>Да, замер и монтаж можно назначить на удобное время, включая выходные и вечерние часы.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ЭТАП 2 — БЛОК: ОТДЕЛЬНАЯ ФОРМА ЗАЯВКИ
+     Короткая форма вне квиза — для тех, кто уже готов оставить контакты и не
+     хочет проходить 4 шага расчёта. Стоит после "Как мы работаем" намеренно:
+     человек уже увидел цену, портфолио, отзывы и понятный процесс — здесь
+     финальная точка входа с минимальным трением (2 поля).
+
+     ВАЖНО ДЛЯ РАЗРАБОТЧИКА / ВЛАДЕЛЬЦА САЙТА:
+     Реальной отправки на сервер пока нет — обе формы (эта и квиз) идут
+     через общую функцию sendLead() в script.js (см. LEAD_DELIVERY_CONFIG
+     в самом начале файла). Пока ENDPOINT там пустой — заявки просто
+     имитируют отправку с той же задержкой, что и раньше.
+     Чтобы подключить настоящую отправку — задеплоить готовый пример под
+     VK-бота (файл send-lead-to-vk.example.js рядом с сайтом) и вписать его
+     адрес в ENDPOINT. Валидация и UI-состояния (загрузка/успех/ошибка) уже
+     готовы и трогать их не придётся.
+     ========================================================================== -->
+<section class="lead" id="lead">
+  <div class="section-seam" aria-hidden="true"></div>
+  <div class="container">
+    <div class="lead__card" data-reveal>
+
+      <div class="lead__col lead__col--text">
+        <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Готовы начать?</span>
+        <h2 class="lead__title">Оставьте номер — перезвоним в течение 15 минут</h2>
+        <p class="lead__subtitle">Проконсультируем по срокам и стоимости, ответим на вопросы и запишем на бесплатный замер. Обращения носят исключительно консультационный характер.</p>
+        <ul class="lead__points">
+          <li>Замер и консультация — бесплатно</li>
+          <li>Отвечаем в ВК или звонком — как удобнее</li>
+          <li>Гарантия конфиденциальности: номер нигде не публикуем и третьим лицам не передаём</li>
+        </ul>
+      </div>
+
+      <div class="lead__col lead__col--form">
+        <form id="leadForm" class="lead__form" novalidate>
+          <div class="lead__field">
+            <label class="quiz__label" for="leadName">Как к вам обращаться</label>
+            <input class="quiz__input" type="text" id="leadName" name="name" placeholder="Имя" autocomplete="given-name">
+          </div>
+
+          <div class="lead__field">
+            <label class="quiz__label" for="leadPhone">Номер телефона</label>
+            <input class="quiz__input" type="tel" id="leadPhone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel">
+            <p class="quiz__validation" id="leadPhoneValidation">Проверьте номер телефона</p>
+          </div>
+
+          <button class="btn btn--primary lead__submit" type="submit" id="leadSubmit">
+            <span class="lead__submit-content">
+              <span>Записаться на бесплатный замер</span>
+            </span>
+            <span class="lead__submit-spinner" aria-hidden="true"></span>
+            <span class="lead__submit-success">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Заявка отправлена</span>
+            </span>
+          </button>
+
+          <p class="lead__note" id="leadSuccessNote">Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+          <p class="quiz__disclaimer">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html" class="footer__link--underline">политикой обработки персональных данных</a>.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     ФУТЕР — для тех, кто долистал до конца, но так и не оставил заявку:
+     контакты (звонок/ВК/MAX) + юридическая информация. Реквизиты ниже —
+     ЗАГЛУШКИ, замените на реальные перед публикацией.
+     ========================================================================== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__top">
+
+      <div class="footer__brand">
+        <span class="footer__logo">Пластиковые окна под ключ</span>
+        <p class="footer__tagline">Замер, монтаж и гарантия 5 лет — от заявки до готовых окон в среднем за 3–5 дней.</p>
+      </div>
+
+      <div class="footer__col">
+        <span class="footer__col-title">Связаться</span>
+        <ul class="footer__links">
+          <li>
+            <a class="footer__link" href="tel:+70000000000">
+              <svg class="footer__link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>+7 (000) 000-00-00</span>
+            </a>
+          </li>
+          <li>
+            <a class="footer__link" href="https://vk.com/" target="_blank" rel="noopener">
+              <img class="footer__link-icon" src="icons/icon-vk-blue.png" width="16" height="16" alt="" aria-hidden="true" loading="lazy">
+              <span>ВКонтакте</span>
+            </a>
+          </li>
+          <li>
+            <a class="footer__link" href="https://max.ru/" target="_blank" rel="noopener">
+              <img class="footer__link-icon footer__link-icon--max" src="icons/icon-max-white.png" width="16" height="16" alt="" aria-hidden="true" loading="lazy">
+              <span>MAX</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <span class="footer__col-title">Реквизиты</span>
+        <ul class="footer__links footer__links--legal">
+          <!-- Заглушки — впишите реальные данные ИП/ООО перед публикацией -->
+          <li>ИП Иванов Иван Иванович</li>
+          <li>ИНН 000000000000</li>
+          <li>ОГРНИП 000000000000000</li>
+          <li><a class="footer__link footer__link--underline" href="privacy.html">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026. Все права защищены. Реквизиты и контакты — демонстрационные, замените на свои.</p>
+
+      <div class="footer__credit" aria-hidden="false">
+        <span class="footer__credit-snow" aria-hidden="true">
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+        </span>
+        <span class="footer__credit-text">Made by <span class="footer__credit-name">Fookix</span></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ==========================================================================
+     ЭТАП 1 — БЛОК 3: MOBILE STICKY BAR (реальная, видна только < 768px)
+     ========================================================================== -->
+<div class="sticky-bar" id="stickyBar">
+  <a class="sticky-bar__btn sticky-bar__btn--vk" href="https://vk.com/" target="_blank" rel="noopener">
+    <img class="sticky-bar__btn-icon" src="icons/icon-vk-white.png" width="18" height="18" alt="" aria-hidden="true" loading="lazy">
+    Написать в ВК
+  </a>
+  <button class="sticky-bar__btn sticky-bar__btn--calc" type="button" data-scroll-target="#next-section">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 8H16M8 12H16M8 16H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    Рассчитать цену
+  </button>
+</div>
+
+<!-- ==========================================================================
+     ПРЕВЬЮ ДЛЯ ВЛАДЕЛЬЦА (только desktop): показывает, как выглядит
+     липкая панель на телефоне, чтобы не нужно было сужать окно браузера
+     ========================================================================== -->
+<div class="preview-note" id="previewNote">
+  <div class="sales-badge-wrap">
+    <button class="sales-badge" type="button" id="badgeSticky" data-tooltip="tooltipSticky" aria-expanded="false">
+      <span class="sales-badge__icon">💡</span>
+      <span>Продающая фишка</span>
+    </button>
+    <div class="sales-tooltip sales-tooltip--up" id="tooltipSticky" role="tooltip">
+      💡 80% клиентов смотрят сайт с телефона. Эта панель всегда под пальцем — она увеличивает количество заявок на 30-40%.
+    </div>
+  </div>
+
+  <div class="phone-mock">
+    <div class="phone-mock__screen">
+      <span class="phone-mock__caption">Так эта панель выглядит на телефоне клиента</span>
+    </div>
+    <div class="phone-mock__bar">
+      <span class="phone-mock__btn phone-mock__btn--vk">Написать в ВК</span>
+      <span class="phone-mock__btn phone-mock__btn--calc">Рассчитать цену</span>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
