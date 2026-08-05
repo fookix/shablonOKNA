@@ -18,6 +18,18 @@
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+<div class="season-banner" id="seasonBanner" role="region" aria-label="Сезонное предложение">
+  <div class="container season-banner__row">
+    <p class="season-banner__text">
+      <span class="season-banner__icon" aria-hidden="true">❄️</span>
+      Отопительный сезон начался — самое время поменять окна, пока тепло не уходит в щели. Успейте до похолодания.
+    </p>
+    <button class="season-banner__close" type="button" id="seasonBannerClose" aria-label="Закрыть баннер">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
 
 <!-- ==========================================================================
      ЭТАП 1 — БЛОК 1: HERO SECTION
@@ -49,6 +61,18 @@
             <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
+
+        <div class="hero__actions-row">
+          <a class="hero__calc-link" href="calculator.html">
+            <span>Подробный калькулятор</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+
+          <div class="hero__status" id="heroStatus" aria-live="polite">
+            <span class="hero__status-dot" aria-hidden="true"></span>
+            <span class="hero__status-text" id="heroStatusText">Проверяем график…</span>
+          </div>
+        </div>
 
         <ul class="hero__trust" aria-label="Наши преимущества">
           <li>
@@ -85,6 +109,12 @@
         <div class="sales-tooltip" id="tooltipSlider" role="tooltip">
           🔥 Эта фишка визуально продаёт результат. Клиент видит контраст и понимает, за что платит. Работает лучше обычных фото.
         </div>
+      </div>
+
+      <div class="hero__rating-card" aria-hidden="true">
+        <span class="hero__rating-stars">★★★★★</span>
+        <span class="hero__rating-num">4.9</span>
+        <span class="hero__rating-count">200+ отзывов</span>
       </div>
 
       <div class="ba-slider" id="baSlider">
@@ -283,11 +313,34 @@
               <div class="quiz__recap" id="quizRecap" aria-hidden="true"></div>
             </div>
 
+            <a class="quiz__calc-promo" href="calculator.html" id="quizCalcPromo">
+              <span class="quiz__calc-promo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5V20.5M3.5 12H20.5" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="quiz__calc-promo-body">
+                <strong>Хотите узнать цену точнее?</strong>
+                <span>Подробный калькулятор учтёт профиль, фурнитуру и опции — расчёт станет точнее</span>
+              </span>
+              <svg class="quiz__calc-promo-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+
             <h3 class="quiz__step-title quiz__step-title--lock">
               Расчёт готов. Укажите номер телефона, чтобы получить стоимость и закрепить москитные сетки в подарок
             </h3>
 
             <form id="quizForm" class="quiz__form" novalidate>
+              <!-- Honeypot-поле — не убирать и не показывать. Настоящие
+                   посетители его не видят и не заполняют; формы, которые
+                   отправляют боты (в обход буфера обмена, напрямую через
+                   код), обычно заполняют все поля подряд — по непустому
+                   значению здесь submit тихо блокируется в script.js
+                   (initQuiz). Требует autocomplete="off" и такое имя поля,
+                   которое браузер не подставит своим автозаполнением. -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="quizHp">Оставьте это поле пустым</label>
+                <input type="text" id="quizHp" name="hp_confirm" tabindex="-1" autocomplete="off">
+              </div>
+
               <div class="quiz__phone-field">
                 <!-- Sales tooltip: триггер потери -->
                 <div class="sales-badge-wrap sales-badge-wrap--inline">
@@ -340,6 +393,16 @@
           </button>
         </div>
 
+        <!-- Ссылка на подробный калькулятор — видна только на 1-м шаге
+             (пока пользователь ещё не начал отвечать на вопросы), для тех,
+             кто предпочитает сразу считать точно, а не через быстрый квиз.
+             Показ управляется через data-step на .quiz__card (см. goToStep
+             в script.js) и CSS-селектор ниже. -->
+        <a class="quiz__calc-link" href="calculator.html" id="quizStep1CalcLink">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5V20.5M3.5 12H20.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          Или сразу перейти в подробный калькулятор
+        </a>
+
       </div>
     </div>
   </div>
@@ -388,10 +451,12 @@
               <path d="M5 7l7 5.5L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <span class="process__step-num">01</span>
+          <div class="process__step-body">
+            <span class="process__step-num">01</span>
           <h3 class="process__step-title">Оставляете заявку</h3>
           <p class="process__step-text">Через калькулятор выше или короткую форму ниже — заполнение занимает около 30 секунд.</p>
           <span class="process__step-time">~30 секунд</span>
+          </div>
         </li>
 
         <li class="process__step" data-reveal>
@@ -401,10 +466,12 @@
               <circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.8"/>
             </svg>
           </div>
-          <span class="process__step-num">02</span>
+          <div class="process__step-body">
+            <span class="process__step-num">02</span>
           <h3 class="process__step-title">Бесплатный замер и точная смета</h3>
           <p class="process__step-text">Мастер выезжает в удобное для вас время, выполняет замер и называет итоговую стоимость, которая не меняется в дальнейшем.</p>
           <span class="process__step-time">На следующий день</span>
+          </div>
         </li>
 
         <li class="process__step" data-reveal>
@@ -415,10 +482,12 @@
               <path d="M17 15l2 2 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <span class="process__step-num">03</span>
+          <div class="process__step-body">
+            <span class="process__step-num">03</span>
           <h3 class="process__step-title">Демонтаж и монтаж за 1 день</h3>
           <p class="process__step-text">Снимаем старые рамы, ставим новые окна, вывозим весь строительный мусор — после нас не нужно делать уборку.</p>
           <span class="process__step-time">2–4 часа на комнату</span>
+          </div>
         </li>
 
         <li class="process__step" data-reveal>
@@ -428,10 +497,12 @@
               <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <span class="process__step-num">04</span>
+          <div class="process__step-body">
+            <span class="process__step-num">04</span>
           <h3 class="process__step-title">Принимаете выполненную работу</h3>
           <p class="process__step-text">Проверяем результат вместе с вами и выдаём гарантийный талон на месте, в день монтажа.</p>
           <span class="process__step-time">Гарантия 10 лет</span>
+          </div>
         </li>
 
       </ol>
@@ -449,6 +520,131 @@
 </section>
 
 <!-- ==========================================================================
+     БЛОК 4.5 — МАТЕРИАЛЫ И КАЧЕСТВО
+     Задача блока — переключить восприятие с "нам нравится, как это выглядит"
+     на "видно, что это сделано на совесть": крупный план материала вместо
+     общих интерьерных фото (те уже есть в галерее ниже), конкретные цифры
+     вместо прилагательных, сертификаты как физическое подтверждение.
+     ЦИФРЫ-ПЛЕЙСХОЛДЕРЫ: profile-camera/glass-mm/warranty-years ниже —
+     примерные, под характерный премиальный сегмент рынка. Перед публикацией
+     заменить на реальные характеристики используемого профиля/стеклопакета
+     и реальные сроки/номера гарантии и сертификатов.
+     ========================================================================== -->
+<section class="materials" id="materials">
+  <div class="materials__glow" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <div class="materials__intro" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Материалы</span>
+      <h2 class="materials__title">Из чего это сделано</h2>
+      <p class="materials__subtitle">Не только "тёплые окна" на словах — вот конкретные параметры материалов, которые в них используются.</p>
+    </div>
+
+    <div class="materials__grid">
+
+      <div class="materials__card" data-reveal>
+        <div class="materials__ph" data-ph-label="Профиль, срез">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="8" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <span class="materials__stat">5 камер</span>
+        <h3 class="materials__card-title">Профиль</h3>
+        <p class="materials__card-text">Многокамерная система с усиленным армированием — не "гуляет" при перепадах температуры и держит форму десятилетиями.</p>
+      </div>
+
+      <div class="materials__card" data-reveal>
+        <div class="materials__ph" data-ph-label="Стеклопакет, срез">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h5v16H4V4Z" stroke="currentColor" stroke-width="1.6"/><path d="M15 4h5v16h-5V4Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 4h6v16H9V4Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg>
+        </div>
+        <span class="materials__stat">42 мм</span>
+        <h3 class="materials__card-title">Стеклопакет</h3>
+        <p class="materials__card-text">Двухкамерный, с энергосберегающим напылением — задерживает тепло зимой и не даёт комнате перегреваться летом.</p>
+      </div>
+
+      <div class="materials__card" data-reveal>
+        <div class="materials__ph" data-ph-label="Фурнитура, макро">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="materials__stat">до 15 лет</span>
+        <h3 class="materials__card-title">Фурнитура</h3>
+        <p class="materials__card-text">Ресурс на десятки тысяч циклов открывания-закрывания и антикоррозийное покрытие держат чёткий, тугой ход годами — даже спустя много сезонов.</p>
+      </div>
+
+      <div class="materials__card" data-reveal>
+        <div class="materials__ph" data-ph-label="Уплотнитель, макро">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 1 16 0 8 8 0 0 1-16 0Z" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <span class="materials__stat">0 мм щели</span>
+        <h3 class="materials__card-title">Уплотнитель</h3>
+        <p class="materials__card-text">Трёхконтурный, сохраняет эластичность в мороз — окно закрывается плотно и без сквозняка весь срок службы.</p>
+      </div>
+
+    </div>
+
+    <div class="materials__certs" data-reveal>
+      <div class="materials__certs-row">
+        <span class="materials__cert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Сертификат соответствия ГОСТ
+        </span>
+        <span class="materials__cert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+          Пожарный сертификат
+        </span>
+        <span class="materials__cert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Гигиенический сертификат
+        </span>
+      </div>
+      <p class="materials__certs-note">Гарантия на профиль и стеклопакет — 10 лет, на фурнитуру и монтаж — 5 лет. Копии сертификатов — по запросу при замере.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================================================
+     БЛОК 4.6 — ЛЕНТА ПАРТНЁРОВ
+     Бесконечная горизонтальная лента названий поставщиков материалов —
+     сразу после блока "из чего это сделано" усиливает те же цифры именами
+     конкретных брендов. Показаны НАЗВАНИЯМИ (текстовые "плашки"), а не
+     графическими логотипами партнёров — воспроизводить чужие фирменные
+     знаки в точности нельзя, а текстом бренд всё равно узнаётся. Если
+     нужны именно оригинальные векторные логотипы — вставьте SVG/PNG от
+     самих партнёров вместо .partners__item ниже (см. CSS: .partners__item
+     легко заменить на <img>, сетка не развалится).
+     Список — ТБМ / КСК / SIEGENIA-AUBI / EXPROF — из скриншота с идеями;
+     проверьте перед публикацией, что это те самые актуальные поставщики.
+     ========================================================================== -->
+<section class="partners" id="partners" data-reveal>
+  <div class="container">
+    <p class="partners__label">Работаем с проверенными поставщиками материалов</p>
+  </div>
+  <div class="partners__marquee">
+    <div class="partners__track">
+      <span class="partners__item" data-partner-info="Крупнейший в России дистрибьютор фурнитуры и комплектующих для окон">ТБМ</span>
+      <span class="partners__item" data-partner-info="Российский производитель ПВХ-профиля — экономичные и надёжные оконные системы">КСК</span>
+      <span class="partners__item" data-partner-info="Немецкая фурнитура для окон и балконных дверей, известна плавным и тихим ходом створок">Siegenia‑Aubi</span>
+      <span class="partners__item" data-partner-info="Российский производитель профильных систем, один из крупных игроков рынка СНГ">Exprof</span>
+      <span class="partners__item" data-partner-info="Немецкий бренд ПВХ-профиля, один из мировых лидеров по энергоэффективности окон">VEKA</span>
+      <span class="partners__item" data-partner-info="Немецкий производитель профиля с премиальными многокамерными системами">REHAU</span>
+      <span class="partners__item" data-partner-info="Немецкая фурнитура, известна усиленными системами защиты от взлома">Winkhaus</span>
+      <span class="partners__item" data-partner-info="Немецкий бренд профиля с широкой линейкой цветов и декоров ламинации">KBE</span>
+      <!-- Тот же набор продублирован — при анимации трек сдвигается ровно
+           на половину своей ширины, и стык между первым и вторым набором
+           не заметен, лента выглядит бесконечной -->
+      <span class="partners__item" aria-hidden="true" data-partner-info="Крупнейший в России дистрибьютор фурнитуры и комплектующих для окон">ТБМ</span>
+      <span class="partners__item" aria-hidden="true" data-partner-info="Российский производитель ПВХ-профиля — экономичные и надёжные оконные системы">КСК</span>
+      <span class="partners__item" aria-hidden="true" data-partner-info="Немецкая фурнитура для окон и балконных дверей, известна плавным и тихим ходом створок">Siegenia‑Aubi</span>
+      <span class="partners__item" aria-hidden="true" data-partner-info="Российский производитель профильных систем, один из крупных игроков рынка СНГ">Exprof</span>
+      <span class="partners__item" aria-hidden="true" data-partner-info="Немецкий бренд ПВХ-профиля, один из мировых лидеров по энергоэффективности окон">VEKA</span>
+      <span class="partners__item" aria-hidden="true" data-partner-info="Немецкий производитель профиля с премиальными многокамерными системами">REHAU</span>
+      <span class="partners__item" aria-hidden="true" data-partner-info="Немецкая фурнитура, известна усиленными системами защиты от взлома">Winkhaus</span>
+      <span class="partners__item" aria-hidden="true" data-partner-info="Немецкий бренд профиля с широкой линейкой цветов и декоров ламинации">KBE</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
      ЭТАП 3 — БЛОК 5: ГАЛЕРЕЯ ВЫПОЛНЕННЫХ РАБОТ (ПОРТФОЛИО)
      Desktop — masonry-грид (CSS columns) с одной крупной карточкой во всю
      ширину сверху. Mobile — горизонтальный свайп-слайдер (scroll-snap,
@@ -459,6 +655,7 @@
   <div class="gallery__glow" aria-hidden="true"></div>
 
   <div class="container">
+
 
     <div class="gallery__intro" data-reveal>
       <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Портфолио</span>
@@ -695,6 +892,84 @@
 </section>
 
 <!-- ==========================================================================
+     БЛОК: МАСТЕР + СПОСОБЫ ОПЛАТЫ
+     Прямое лицо компании вместо безликого колл-центра — привычный и рабочий
+     триггер доверия для этого рынка: конкретный человек со стажем и прямым
+     номером обзванивает лучше, чем "команда профессионалов". Плюс явные
+     способы оплаты (нал/безнал для юрлиц/рассрочка) — снимает бытовой вопрос,
+     который иначе всплывает только в звонке.
+     ========================================================================== -->
+<section class="master" id="master">
+  <div class="section-seam" aria-hidden="true"></div>
+  <div class="master__glow" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <div class="master__card" data-reveal>
+      <div class="master__photo">
+        <div class="master__ph" data-ph-label="Фото мастера">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="master__badge">12 лет на монтаже</span>
+      </div>
+
+      <div class="master__body">
+        <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Кто приедет на замер</span>
+        <h2 class="master__title">Сергей Волков</h2>
+        <p class="master__role">Мастер-монтажник, лично проведёт замер, установку и сдачу объекта</p>
+
+        <blockquote class="master__quote">
+          «Я лично выезжаю на каждый объект и лично отвечаю за результат. Нужна помощь после монтажа — звоните напрямую мне, без очереди в поддержку.»
+        </blockquote>
+
+        <ul class="master__facts">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Более 1500 установленных окон и остеклений
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Ведёт объект от замера до сдачи — без подмены субподрядчиком
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Номер телефона мастера — у вас, а не только у диспетчера
+          </li>
+        </ul>
+
+        <a class="master__phone" href="tel:+70000000000">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Позвонить мастеру напрямую
+        </a>
+      </div>
+    </div>
+
+    <div class="master__payments" data-reveal>
+      <span class="master__payments-label">Способы оплаты</span>
+      <div class="master__payments-grid">
+        <span class="payment-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8h18M6 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          Наличными мастеру на месте
+        </span>
+        <span class="payment-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.5"/></svg>
+          Картой при монтаже
+        </span>
+        <span class="payment-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9.5L12 3l8 6.5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.5"/></svg>
+          Безналичный расчёт для юр. лиц, с НДС
+        </span>
+        <span class="payment-chip payment-chip--accent">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Рассрочка 0% на 6 месяцев
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================================================
      ЭТАП 2 — БЛОК: FAQ (ЧАСТЫЕ ВОПРОСЫ)
      Компактный аккордеон вместо простыни текста или отдельной страницы —
      все ответы физически на лендинге (не теряем SEO-вес темы и не уводим
@@ -824,6 +1099,12 @@
 
       <div class="lead__col lead__col--form">
         <form id="leadForm" class="lead__form" novalidate>
+          <!-- Honeypot-поле — см. пояснение в квизе выше, тот же принцип -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="leadHp">Оставьте это поле пустым</label>
+            <input type="text" id="leadHp" name="hp_confirm" tabindex="-1" autocomplete="off">
+          </div>
+
           <div class="lead__field">
             <label class="quiz__label" for="leadName">Как к вам обращаться</label>
             <input class="quiz__input" type="text" id="leadName" name="name" placeholder="Имя" autocomplete="given-name">
@@ -891,6 +1172,12 @@
               <span>MAX</span>
             </a>
           </li>
+          <li>
+            <a class="footer__link" href="calculator.html">
+              <svg class="footer__link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8H16M8 12H16M8 16H12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Подробный калькулятор</span>
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -905,6 +1192,45 @@
         </ul>
       </div>
 
+      <div class="footer__col">
+        <span class="footer__col-title">Документы</span>
+        <!-- Заглушки — замените href="#" на реальные PDF перед публикацией -->
+        <ul class="footer__docs">
+          <li>
+            <a class="footer__doc" href="#" target="_blank" rel="noopener">
+              <span class="footer__doc-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 3h8l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3v4h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 12l1.7 1.7L14.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Сертификат соответствия ГОСТ</span>
+            </a>
+          </li>
+          <li>
+            <a class="footer__doc" href="#" target="_blank" rel="noopener">
+              <span class="footer__doc-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 3h8l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3v4h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 12l1.7 1.7L14.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Декларация соответствия ЕАЭС</span>
+            </a>
+          </li>
+          <li>
+            <a class="footer__doc" href="#" target="_blank" rel="noopener">
+              <span class="footer__doc-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 3h8l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3v4h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 12l1.7 1.7L14.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Гарантийный сертификат на монтаж</span>
+            </a>
+          </li>
+          <li>
+            <a class="footer__doc" href="#" target="_blank" rel="noopener">
+              <span class="footer__doc-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 3h8l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3v4h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 12l1.7 1.7L14.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Сертификат официального дилера профиля</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
     </div>
 
     <div class="footer__bottom">
@@ -912,6 +1238,14 @@
 
       <div class="footer__credit" aria-hidden="false">
         <span class="footer__credit-snow" aria-hidden="true">
+          <span class="footer__gust"></span>
+          <span class="footer__gust"></span>
+          <span class="footer__gust"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
+          <span class="footer__snowflake"></span>
           <span class="footer__snowflake"></span>
           <span class="footer__snowflake"></span>
           <span class="footer__snowflake"></span>
@@ -921,7 +1255,10 @@
           <span class="footer__snowflake"></span>
           <span class="footer__snowflake"></span>
         </span>
-        <span class="footer__credit-text">Made by <span class="footer__credit-name">Fookix</span></span>
+        <span class="footer__credit-text">
+          <span class="footer__credit-drift" aria-hidden="true"></span>
+          Made by <span class="footer__credit-name">Fookix</span>
+        </span>
       </div>
     </div>
   </div>

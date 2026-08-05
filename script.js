@@ -489,10 +489,35 @@
   }
 
   /* ------------------------------------------------------------------------
-     МОДУЛЬ 4: Квиз-калькулятор стоимости (Этап 2)
-     4 шага, кроссфейд без перезагрузки, валидация карточек, фейковая
-     AJAX-отправка формы, живой пересчёт ориентировочной цены.
+     ОБЩИЙ ХЕЛПЕР: базовая антиспам-проверка форм (honeypot + time-trap)
+     Это ЛЁГКАЯ клиентская защита — она отсекает массовых ботов, которые
+     программно находят поля формы и заполняют/сабмитят их напрямую (в
+     обход буфера обмена и реального клика по кнопке), но НЕ защищает от
+     целевого бота, написанного конкретно под этот сайт: он читает тот же
+     script.js и может обойти обе проверки. Для серьёзной защиты, когда
+     появится реальный бэкенд, добавьте туда же серверную проверку honeypot-
+     поля (см. name="hp_confirm" в HTML) — и, если пойдёт массовый спам,
+     Cloudflare Turnstile или hCaptcha на самой форме.
+
+     Проверяет два признака:
+     1) honeypot-поле (.hp-field input) заполнено — реальный человек его
+        не видит и не может заполнить, следовательно это скрипт;
+     2) форма отправлена быстрее MIN_FILL_MS с момента, как её увидели —
+        человеку физически не хватит времени ввести телефон за такое время.
+     Возвращает true, если отправку нужно тихо заблокировать (без ошибки
+     на экране — чтобы не подсказывать боту, что именно его отличило от
+     человека).
      ------------------------------------------------------------------------ */
+  const MIN_FORM_FILL_MS = 1800;
+
+  function isLikelyBotSubmit(form, renderedAt) {
+    const hp = form.querySelector('.hp-field input');
+    if (hp && hp.value.trim() !== '') return true;
+    if (renderedAt && (performance.now() - renderedAt) < MIN_FORM_FILL_MS) return true;
+    return false;
+  }
+
+
   function initQuizCalculator() {
     const TOTAL_STEPS = 4;
 
@@ -523,6 +548,9 @@
     const successNote    = document.getElementById('quizSuccessNote');
 
     if (!steps.length || !quizStepsTrack || !nav || !backBtn || !nextBtn || !areaRange || !form) return;
+
+    // Момент, когда форма стала доступна — точка отсчёта для time-trap проверки антиспама
+    const quizFormRenderedAt = performance.now();
 
     let currentStep = 1;
     const state = { texture: null, lighting: null };
@@ -935,6 +963,11 @@
     function goToStep(step) {
       currentStep = step;
 
+      // Отмечаем текущий шаг на самой карточке — используется в CSS, чтобы
+      // показать ссылку на подробный калькулятор только на 1-м шаге
+      // (см. .quiz__calc-link в style.css).
+      if (quizCardEl) quizCardEl.dataset.step = String(step);
+
       steps.forEach((el) => {
         el.classList.toggle('is-active', Number(el.dataset.step) === step);
       });
@@ -1043,6 +1076,9 @@
       e.preventDefault();
       if (submitBtn.classList.contains('is-loading') || submitBtn.classList.contains('is-success')) return;
 
+      // Антиспам: тихо блокируем, не показывая боту, что именно его выдало
+      if (isLikelyBotSubmit(form, quizFormRenderedAt)) return;
+
       if (!phoneInput || !isValidRuPhone(phoneInput.value)) {
         if (phoneInput) {
           phoneInput.classList.add('is-invalid');
@@ -1090,6 +1126,8 @@
     const successNote = document.getElementById('leadSuccessNote');
     if (!form || !phoneInput || !submitBtn) return;
 
+    const leadFormRenderedAt = performance.now();
+
     function shake(el) {
       if (!el) return;
       el.classList.remove('is-shake');
@@ -1104,6 +1142,8 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (submitBtn.classList.contains('is-loading') || submitBtn.classList.contains('is-success')) return;
+
+      if (isLikelyBotSubmit(form, leadFormRenderedAt)) return;
 
       if (!isValidRuPhone(phoneInput.value)) {
         phoneInput.classList.add('is-invalid');
@@ -1685,6 +1725,201 @@
   }
 
   /* ------------------------------------------------------------------------
+     МОДУЛЬ 10: Статус графика работы (hero)
+     Расписание: пн–вс, 8:00–22:00 по локальному времени браузера клиента.
+     Раньше было только 2 состояния (открыто / закрыто), а закрытое состояние
+     ещё и называло конкретное время открытия ("перезвоним с 8:00") — читается
+     сухо и бюрократично. Теперь 4 состояния с простым разговорным текстом,
+     и кружок-индикатор реагирует на каждое по-своему: ровный (открыто),
+     мягко пульсирующий тёплым (скоро закроемся / скоро откроемся — то самое
+     "уже почти" ощущение), приглушённый статичный (закрыто). Перепроверяет
+     раз в минуту, чтобы статус не "застревал" на устаревшем значении у тех,
+     кто держит вкладку открытой на границе рабочего окна.
+     ------------------------------------------------------------------------ */
+  function initWorkStatus() {
+    const heroEl = document.getElementById('heroStatus');
+    const heroTextEl = document.getElementById('heroStatusText');
+    if (!heroEl) return;
+
+    const OPEN_FROM = 8;
+    const OPEN_TO = 22;
+    const SOON_WINDOW_MIN = 60; // "скоро" — за час до границы
+
+    function update() {
+      const now = new Date();
+      const minutesNow = now.getHours() * 60 + now.getMinutes();
+      const openFromMin = OPEN_FROM * 60;
+      const openToMin = OPEN_TO * 60;
+
+      const isOpen = minutesNow >= openFromMin && minutesNow < openToMin;
+      let state, text;
+
+      if (isOpen) {
+        const minsToClose = openToMin - minutesNow;
+        if (minsToClose <= SOON_WINDOW_MIN) {
+          state = 'closing-soon';
+          text = 'Скоро закроемся';
+        } else {
+          state = 'open';
+          text = 'Открыто';
+        }
+      } else {
+        // Минут до открытия — с учётом перехода через полночь
+        const minsToOpen = minutesNow < openFromMin
+          ? openFromMin - minutesNow
+          : (24 * 60 - minutesNow) + openFromMin;
+        if (minsToOpen <= SOON_WINDOW_MIN) {
+          state = 'opening-soon';
+          text = 'Скоро откроемся';
+        } else {
+          state = 'closed';
+          text = 'Закрыто';
+        }
+      }
+
+      heroEl.classList.remove('is-open', 'is-closed', 'is-closing-soon', 'is-opening-soon');
+      heroEl.classList.add(`is-${state}`);
+      if (heroTextEl) heroTextEl.textContent = text;
+    }
+
+    update();
+    setInterval(update, 60000);
+  }
+
+  /* ------------------------------------------------------------------------
+     МОДУЛЬ 11: Сезонный баннер
+     Показывается, если пользователь не закрывал его последние 7 дней.
+     Крестик пишет метку времени закрытия в localStorage.
+     ------------------------------------------------------------------------ */
+  function initSeasonBanner() {
+    const banner = document.getElementById('seasonBanner');
+    const closeBtn = document.getElementById('seasonBannerClose');
+    if (!banner) return;
+
+    const STORAGE_KEY = 'seasonBannerClosedAt';
+    const SNOOZE_DAYS = 7;
+    const SNOOZE_MS = SNOOZE_DAYS * 24 * 60 * 60 * 1000;
+
+    let closedAt = null;
+    try {
+      closedAt = Number(localStorage.getItem(STORAGE_KEY));
+    } catch (e) {
+      closedAt = null;
+    }
+
+    const shouldShow = !closedAt || (Date.now() - closedAt) > SNOOZE_MS;
+    if (shouldShow) banner.classList.add('is-visible');
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        banner.classList.remove('is-visible');
+        try {
+          localStorage.setItem(STORAGE_KEY, String(Date.now()));
+        } catch (e) {
+          /* localStorage недоступен — баннер просто закроется до перезагрузки страницы */
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     ЛЕНТА ПАРТНЁРОВ — пауза по тапу на тач-устройствах
+     (:hover не работает на телефонах, поэтому лента крутится без остановки —
+     даём возможность тапнуть по ленте и рассмотреть названия)
+     ------------------------------------------------------------------------ */
+  function initPartnersMarquee() {
+    const marquee = document.querySelector('.partners__marquee');
+    if (!marquee) return;
+
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    // На тач-устройствах тап по ленте ставит её на паузу — иначе названия
+    // не успеваешь прочитать. На десктопе пауза уже включена через :hover
+    // в CSS, отдельный тап не нужен.
+    marquee.addEventListener('click', (e) => {
+      if (!isTouch) return;
+      // Если тап пришёлся на плашку партнёра — им займётся тултип ниже,
+      // а не пауза всей ленты.
+      if (e.target.closest('.partners__item')) return;
+      marquee.classList.toggle('is-paused');
+    });
+
+    // Подсказка "чем занимается поставщик" — тот же паттерн, что и
+    // глоссарий в калькуляторе (см. calculator.js: initGlossaryTooltips):
+    // один общий элемент с position:fixed на весь документ. Наведение —
+    // на десктопе, тап — на телефоне (повторный тап/тап вне — закрывает).
+    const items = marquee.querySelectorAll('.partners__item[data-partner-info]');
+    if (!items.length) return;
+
+    const tooltip = document.createElement('div');
+    tooltip.className = 'partners-tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+    document.body.appendChild(tooltip);
+
+    let openItem = null;
+
+    function position(item) {
+      const rect = item.getBoundingClientRect();
+      tooltip.style.visibility = 'hidden';
+      tooltip.classList.add('is-visible');
+      const tRect = tooltip.getBoundingClientRect();
+
+      let left = rect.left + rect.width / 2 - tRect.width / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - tRect.width - 12));
+
+      const spaceAbove = rect.top;
+      const showBelow = spaceAbove < tRect.height + 16;
+      const top = showBelow ? rect.bottom + 10 : rect.top - tRect.height - 10;
+      tooltip.dataset.side = showBelow ? 'bottom' : 'top';
+
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+      tooltip.style.setProperty('--partners-arrow-x', (rect.left + rect.width / 2 - left) + 'px');
+      tooltip.style.visibility = '';
+    }
+
+    function show(item) {
+      openItem = item;
+      tooltip.textContent = item.dataset.partnerInfo;
+      item.classList.add('is-open');
+      position(item);
+      tooltip.classList.add('is-visible');
+    }
+
+    function hide() {
+      if (openItem) openItem.classList.remove('is-open');
+      openItem = null;
+      tooltip.classList.remove('is-visible');
+    }
+
+    marquee.addEventListener('mouseover', (e) => {
+      if (isTouch) return;
+      const item = e.target.closest('.partners__item');
+      if (item) show(item);
+    });
+    marquee.addEventListener('mouseout', (e) => {
+      if (isTouch) return;
+      const item = e.target.closest('.partners__item');
+      if (item && item === openItem) hide();
+    });
+
+    marquee.addEventListener('click', (e) => {
+      const item = e.target.closest('.partners__item');
+      if (!item) return;
+      e.stopPropagation();
+      if (openItem === item) { hide(); } else { show(item); }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!openItem) return;
+      if (!e.target.closest('.partners__item')) hide();
+    });
+
+    window.addEventListener('scroll', () => { if (openItem) position(openItem); }, true);
+    window.addEventListener('resize', () => { if (openItem) position(openItem); });
+  }
+
+  /* ------------------------------------------------------------------------
      ИНИЦИАЛИЗАЦИЯ
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -1700,5 +1935,8 @@
     initFaqAccordion();
     initScrollReveal();
     initScrollProgress();
+    initWorkStatus();
+    initSeasonBanner();
+    initPartnersMarquee();
   });
 })();

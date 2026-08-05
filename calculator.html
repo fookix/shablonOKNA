@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор окон ПВХ и остекления балконов — расчёт стоимости онлайн</title>
+<meta name="description" content="Онлайн-калькулятор пластиковых окон и остекления балконов/лоджий. Выберите конструкцию, профиль и опции — узнайте ориентировочную стоимость за минуту.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calculator.css">
+</head>
+<body class="calcpage">
+
+<!-- ==========================================================================
+     ШАПКА: возврат на главную + логотип + телефон.
+     На главной странице шапки нет (single-page лендинг), поэтому здесь —
+     минимальная своя, в той же стилистике, что и футер сайта.
+     ========================================================================== -->
+<header class="calcpage__header">
+  <div class="container calcpage__header-inner">
+    <a class="calcpage__back" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      На главную
+    </a>
+    <span class="calcpage__logo">Пластиковые окна <span>под ключ</span></span>
+    <a class="calcpage__phone" href="tel:+70000000000">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>+7 (000) 000-00-00</span>
+    </a>
+  </div>
+</header>
+
+<!-- ==========================================================================
+     ВСТУПЛЕНИЕ + ПЕРЕКЛЮЧАТЕЛЬ ВКЛАДОК
+     ========================================================================== -->
+<section class="calcintro">
+  <div class="calcintro__glow" aria-hidden="true"></div>
+  <div class="container">
+    <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Расчёт стоимости онлайн</span>
+    <h1 class="calcintro__title">Соберите свою конструкцию —<br>цена пересчитывается сразу</h1>
+    <p class="calcintro__subtitle">Выберите тип конструкции, профиль и нужные опции. Итог справа обновляется на лету — это ориентировочная цена, точную сумму назовёт мастер после бесплатного замера.</p>
+
+    <div class="calc-tabs" role="tablist" aria-label="Тип расчёта" id="calcTabs">
+      <button class="calc-tabs__btn is-active" type="button" role="tab" aria-selected="true" data-tab="windows" id="tabBtnWindows">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5V20.5M3.5 12H20.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        Окна ПВХ
+      </button>
+      <button class="calc-tabs__btn" type="button" role="tab" aria-selected="false" data-tab="balcony" id="tabBtnBalcony">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 21v-7h8v7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10.5h8" stroke="currentColor" stroke-width="1.6"/></svg>
+        Балконы и лоджии
+      </button>
+      <span class="calc-tabs__indicator" id="calcTabsIndicator" aria-hidden="true"></span>
+    </div>
+
+    <ul class="calc-stats" data-reveal>
+      <li class="calc-stat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.8L12 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <strong>5 лет</strong><span>гарантии на монтаж</span>
+      </li>
+      <li class="calc-stat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <strong>3–5 дней</strong><span>от заявки до монтажа</span>
+      </li>
+      <li class="calc-stat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10.5L12 4l8 6.5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 20v-6h5v6" stroke="currentColor" stroke-width="1.5"/></svg>
+        <strong>Бесплатно</strong><span>выезд мастера на замер</span>
+      </li>
+      <li class="calc-stat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5.5 5.5L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>Фиксация цены</strong><span>после замера сумма не меняется</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ТЕЛО КАЛЬКУЛЯТОРА: конфигуратор слева + липкая сводная панель справа.
+     Оба таба (windows/balcony) — отдельные панели, JS переключает видимость
+     и какой набор данных используется для расчёта суммы.
+     ========================================================================== -->
+<section class="calc-body">
+  <div class="container calc-layout">
+
+    <div class="calc-config">
+
+      <!-- ---------- ПАНЕЛЬ: ОКНА ПВХ ---------- -->
+      <div class="calc-panel is-active" data-panel="windows" id="panelWindows">
+
+        <div class="calc-step" data-reveal>
+          <div class="calc-step__head">
+            <span class="calc-step__num">1</span>
+            <div>
+              <h2 class="calc-step__title">Тип конструкции</h2>
+              <p class="calc-step__hint">Влияет на типовые размеры — их можно скорректировать ниже вручную</p>
+            </div>
+          </div>
+          <div class="calc-cards calc-cards--3" id="windowTypeCards" role="radiogroup" aria-label="Тип конструкции"></div>
+        </div>
+
+        <div class="calc-step" data-reveal>
+          <div class="calc-step__head">
+            <span class="calc-step__num">2</span>
+            <div>
+              <h2 class="calc-step__title">Профиль и фурнитура</h2>
+              <p class="calc-step__hint">Чем больше камер в профиле — тем теплее и тише окно</p>
+            </div>
+          </div>
+          <div class="calc-cards calc-cards--profile" id="windowProfileCards" role="radiogroup" aria-label="Профиль"></div>
+        </div>
+
+        <div class="calc-step" data-reveal>
+          <div class="calc-step__head">
+            <span class="calc-step__num">3</span>
+            <div>
+              <h2 class="calc-step__title">Размеры и количество</h2>
+              <p class="calc-step__hint">Можно поставить типовой размер выбранной конструкции или указать свой</p>
+            </div>
+          </div>
+
+          <div class="calc-dims">
+            <label class="calc-field">
+              <span class="calc-field__label">Ширина, мм</span>
+              <input type="number" class="calc-field__input" id="winWidth" min="400" max="4000" step="10" inputmode="numeric">
+            </label>
+            <label class="calc-field">
+              <span class="calc-field__label">Высота, мм</span>
+              <input type="number" class="calc-field__input" id="winHeight" min="400" max="2800" step="10" inputmode="numeric">
+            </label>
+            <div class="calc-field calc-field--stepper">
+              <span class="calc-field__label">Количество, шт</span>
+              <div class="calc-stepper" id="winQtyStepper">
+                <button type="button" class="calc-stepper__btn" data-step="-1" aria-label="Уменьшить количество">−</button>
+                <span class="calc-stepper__value" id="winQtyValue">1</span>
+                <button type="button" class="calc-stepper__btn" data-step="1" aria-label="Увеличить количество">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="calc-area-hint" id="winAreaHint">Площадь одного элемента: ≈ 0 м²</p>
+        </div>
+
+        <div class="calc-step" data-reveal>
+          <div class="calc-step__head">
+            <span class="calc-step__num">4</span>
+            <div>
+              <h2 class="calc-step__title">Дополнительные опции</h2>
+              <p class="calc-step__hint">Отмечайте всё, что нужно — сумма справа пересчитается сама</p>
+            </div>
+          </div>
+          <div id="windowOptionGroups"></div>
+        </div>
+
+      </div>
+
+      <!-- ---------- ПАНЕЛЬ: БАЛКОНЫ И ЛОДЖИИ ---------- -->
+      <div class="calc-panel" data-panel="balcony" id="panelBalcony" hidden>
+
+        <div class="calc-step" data-reveal>
+          <div class="calc-step__head">
+            <span class="calc-step__num">1</span>
+            <div>
+              <h2 class="calc-step__title">Что остекляем</h2>
+              <p class="calc-step__hint">Лоджия утоплена в стену — боковины обычно не нужны. Балкон выступает наружу — чаще нужна 1 боковая стена</p>
+            </div>
+          </div>
+          <div class="calc-cards calc-cards--2" id="balconyKindCards" role="radiogroup" aria-label="Балкон или лоджия"></div>
+        </div>
+
+        <div class="calc-step" data-reveal>
+          <div class="calc-step__head">
+            <span class="calc-step__num">2</span>
+            <div>
+              <h2 class="calc-step__title">Тип остекления</h2>
+              <p class="calc-step__hint">Холодное — только защита от осадков и ветра. Тёплое — можно сделать жилой зоной</p>
+            </div>
+          </div>
+          <div class="calc-cards calc-cards--profile" id="balconyTypeCards" role="radiogroup" aria-label="Тип остекления"></div>
+        </div>
+
+        <div class="calc-step" data-reveal>
+          <div class="calc-step__head">
+            <span class="calc-step__num">3</span>
+            <div>
+              <h2 class="calc-step__title">Размеры</h2>
+              <p class="calc-step__hint">Длина остекления по фасаду — это длина парапета вашего балкона или лоджии</p>
+            </div>
+          </div>
+
+          <div class="calc-dims calc-dims--balcony">
+            <label class="calc-field calc-field--wide">
+              <span class="calc-field__label">Длина остекления, пог. м</span>
+              <input type="number" class="calc-field__input" id="balLength" min="1" max="12" step="0.1" inputmode="decimal">
+            </label>
+            <div class="calc-field calc-field--stepper">
+              <span class="calc-field__label">Глухие боковые стены</span>
+              <div class="calc-stepper" id="balSideStepper">
+                <button type="button" class="calc-stepper__btn" data-step="-1" aria-label="Уменьшить количество боковин">−</button>
+                <span class="calc-stepper__value" id="balSideValue">1</span>
+                <button type="button" class="calc-stepper__btn" data-step="1" aria-label="Увеличить количество боковин">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-step" data-reveal>
+          <div class="calc-step__head">
+            <span class="calc-step__num">4</span>
+            <div>
+              <h2 class="calc-step__title">Дополнительные работы</h2>
+              <p class="calc-step__hint">Отделка и утепление — под ключ, без поиска отдельных бригад</p>
+            </div>
+          </div>
+          <div id="balconyOptionGroups"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ---------- СВОДНАЯ ПАНЕЛЬ (липкая на десктопе) ---------- -->
+    <aside class="calc-summary" id="calcSummary" data-reveal>
+      <div class="calc-summary__inner">
+
+        <span class="calc-summary__label">Ориентировочный расчёт</span>
+        <div class="calc-summary__total" id="calcTotal">0 ₽</div>
+        <p class="calc-summary__note">Итоговую стоимость мастер зафиксирует после бесплатного замера — она не изменится в процессе монтажа</p>
+
+        <div class="calc-summary__badges">
+          <span class="calc-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.8-3 8.4-7 9.5-4-1.1-7-4.7-7-9.5V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Гарантия 5 лет</span>
+          <span class="calc-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5V6M16 2.5V6M4 9.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Замер бесплатно</span>
+          <span class="calc-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17V8.5L12 3l9 5.5V17M6 21h12" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Договор и чек</span>
+        </div>
+
+        <ul class="calc-summary__lines" id="calcSummaryLines"></ul>
+
+        <div class="calc-summary__lead" id="calcLeadBlock">
+          <p class="calc-summary__lead-title">Зафиксировать этот расчёт и записаться на замер</p>
+          <form class="calc-lead-form" id="calcLeadForm" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="calcLeadHp">Оставьте это поле пустым</label>
+              <input type="text" id="calcLeadHp" name="hp_confirm" tabindex="-1" autocomplete="off">
+            </div>
+            <input class="calc-field__input" type="text" id="calcLeadName" placeholder="Имя" autocomplete="given-name">
+            <input class="calc-field__input" type="tel" id="calcLeadPhone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel">
+            <p class="calc-field__validation" id="calcLeadValidation">Проверьте номер телефона</p>
+            <button class="btn btn--primary calc-lead-submit" type="submit" id="calcLeadSubmit">
+              <span class="calc-lead-submit__content"><span>Записаться на замер</span></span>
+              <span class="calc-lead-submit__spinner" aria-hidden="true"></span>
+              <span class="calc-lead-submit__success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Заявка отправлена</span>
+              </span>
+            </button>
+            <p class="calc-lead-note" id="calcLeadNote">Спасибо! Мы свяжемся с вами в ближайшее время и подтвердим расчёт.</p>
+            <p class="calc-disclaimer">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html" class="footer__link--underline">политикой обработки персональных данных</a>.</p>
+          </form>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ==========================================================================
+     МОБИЛЬНАЯ ПАНЕЛЬ ИТОГА: липкая внизу экрана только на мобильном —
+     открывает ту же сводку по клику (в десктопе сводка и так видна сбоку)
+     ========================================================================== -->
+<div class="calc-mobile-bar" id="calcMobileBar">
+  <div class="calc-mobile-bar__price">
+    <span>Итого</span>
+    <strong id="calcMobileTotal">0 ₽</strong>
+  </div>
+  <button class="btn btn--primary calc-mobile-bar__btn" type="button" id="calcMobileOpen">Записаться</button>
+</div>
+
+<!-- Затемнение + сама сводка выезжает снизу как шторка на мобильном -->
+<div class="calc-sheet-backdrop" id="calcSheetBackdrop"></div>
+
+<!-- ==========================================================================
+     ПОРТФОЛИО: примеры объектов. Фото — плейсхолдеры, замените на реальные
+     кадры выполненных работ (src у .ph-photo__img или фон в CSS).
+     ========================================================================== -->
+<section class="calc-gallery" data-reveal>
+  <div class="container">
+    <div class="calc-gallery__head">
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Портфолио</span>
+      <h2 class="calc-gallery__title">Похожие объекты, которые мы уже сделали</h2>
+      <p class="calc-gallery__subtitle">Реальные примеры под разные бюджеты и задачи — от одного окна до остекления лоджии под ключ.</p>
+    </div>
+
+    <div class="calc-gallery__grid">
+      <figure class="calc-gallery__item">
+        <div class="ph-photo" data-ph-label="Фото объекта"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.5" r="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M4 17l5-4.5 3 2.5 3.5-4 4.5 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <figcaption><strong>Трёхкомнатная квартира</strong><span>5 окон REHAU Grazio · 3 камеры</span></figcaption>
+      </figure>
+      <figure class="calc-gallery__item">
+        <div class="ph-photo" data-ph-label="Фото объекта"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.5" r="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M4 17l5-4.5 3 2.5 3.5-4 4.5 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <figcaption><strong>Лоджия 6 м</strong><span>Тёплое остекление KBE + отделка</span></figcaption>
+      </figure>
+      <figure class="calc-gallery__item">
+        <div class="ph-photo" data-ph-label="Фото объекта"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.5" r="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M4 17l5-4.5 3 2.5 3.5-4 4.5 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <figcaption><strong>Панорамный балкон</strong><span>Безрамное раздвижное остекление</span></figcaption>
+      </figure>
+      <figure class="calc-gallery__item">
+        <div class="ph-photo" data-ph-label="Фото объекта"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.5" r="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M4 17l5-4.5 3 2.5 3.5-4 4.5 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <figcaption><strong>Частный дом</strong><span>8 окон Exprof-ProWin, монтаж за 2 дня</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ОТЗЫВЫ
+     ========================================================================== -->
+<section class="calc-reviews" data-reveal>
+  <div class="container">
+    <div class="calc-reviews__head">
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Отзывы</span>
+      <h2 class="calc-gallery__title">Что говорят клиенты</h2>
+    </div>
+
+    <div class="calc-reviews__grid">
+      <article class="calc-review">
+        <div class="calc-review__stars" aria-hidden="true">★★★★★</div>
+        <p class="calc-review__text">Рассчитала стоимость в калькуляторе вечером, утром перезвонил мастер — цифры совпали один в один. Установили за день, мусор убрали за собой.</p>
+        <div class="calc-review__author">
+          <span class="calc-review__avatar">ЕМ</span>
+          <div><strong>Елена М.</strong><span>3 окна, Exprof-Practica</span></div>
+        </div>
+      </article>
+      <article class="calc-review">
+        <div class="calc-review__stars" aria-hidden="true">★★★★★</div>
+        <p class="calc-review__text">Сомневался между холодным и тёплым остеклением лоджии — на замере честно отговорили от переплаты, объяснили на что тёплое реально влияет. Не впаривали лишнее.</p>
+        <div class="calc-review__author">
+          <span class="calc-review__avatar">ДК</span>
+          <div><strong>Дмитрий К.</strong><span>Лоджия, тёплое остекление KBE</span></div>
+        </div>
+      </article>
+      <article class="calc-review">
+        <div class="calc-review__stars" aria-hidden="true">★★★★★</div>
+        <p class="calc-review__text">Была старая рассохшаяся рама, боялись что при демонтаже посыпется откос. Всё сделали аккуратно, откосы восстановили в тот же день.</p>
+        <div class="calc-review__author">
+          <span class="calc-review__avatar">ОС</span>
+          <div><strong>Ольга С.</strong><span>Балконный блок + окно</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__top">
+
+      <div class="footer__brand">
+        <span class="footer__logo">Пластиковые окна под ключ</span>
+        <p class="footer__tagline">Замер, монтаж и гарантия 5 лет — от заявки до готовых окон в среднем за 3–5 дней.</p>
+      </div>
+
+      <div class="footer__col">
+        <span class="footer__col-title">Связаться</span>
+        <ul class="footer__links">
+          <li>
+            <a class="footer__link" href="tel:+70000000000">
+              <svg class="footer__link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>+7 (000) 000-00-00</span>
+            </a>
+          </li>
+          <li>
+            <a class="footer__link" href="https://vk.com/" target="_blank" rel="noopener">
+              <img class="footer__link-icon" src="icons/icon-vk-blue.png" width="16" height="16" alt="" aria-hidden="true" loading="lazy">
+              <span>ВКонтакте</span>
+            </a>
+          </li>
+          <li>
+            <a class="footer__link" href="https://max.ru/" target="_blank" rel="noopener">
+              <img class="footer__link-icon footer__link-icon--max" src="icons/icon-max-white.png" width="16" height="16" alt="" aria-hidden="true" loading="lazy">
+              <span>MAX</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <span class="footer__col-title">Реквизиты</span>
+        <ul class="footer__links footer__links--legal">
+          <li>ИП Иванов Иван Иванович</li>
+          <li>ИНН 000000000000</li>
+          <li>ОГРНИП 000000000000000</li>
+          <li><a class="footer__link footer__link--underline" href="privacy.html">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026. Все права защищены. Реквизиты и контакты — демонстрационные, замените на свои.</p>
+      <div class="footer__credit" aria-hidden="false">
+        <span class="footer__credit-text">Made by <span class="footer__credit-name">Fookix</span></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="calculator.js"></script>
+</body>
+</html>
