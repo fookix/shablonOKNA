@@ -213,8 +213,7 @@
         `);
 
         if (isFree) {
-          // Москитная сетка уже включена в стоимость окна и не снимается —
-          // это часть офера "москитные сетки в подарок" с главной страницы.
+          // Москитная сетка уже включена в стоимость окна и не снимается — это часть офера "москитные сетки в подарок" с…
           row.setAttribute('aria-disabled', 'true');
         } else {
           row.addEventListener('click', () => onToggle(opt));
@@ -545,11 +544,7 @@
     const note = document.getElementById('calcLeadNote');
     if (!form) return;
 
-    // Антиспам: тот же принцип, что в script.js (initLeadForm/initQuiz) —
-    // honeypot-поле + минимальное время до отправки. Оба файла живут в
-    // разных замыканиях, поэтому проверка продублирована здесь, а не
-    // импортирована. См. подробное пояснение в script.js рядом с
-    // isLikelyBotSubmit — те же оговорки применимы и тут.
+    // Антиспам: тот же принцип, что в script.js (initLeadForm/initQuiz) — honeypot-поле + минимальное время до…
     const MIN_FORM_FILL_MS = 1800;
     const formRenderedAt = performance.now();
     function isLikelyBotSubmit() {
