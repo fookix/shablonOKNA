@@ -35,7 +35,7 @@ for(let i=0;i<count;i++){
  a+=path(d,active?color.amber:color.chamber,outline+' data-part="frame" class="physical chamber '+(active?'on':'')+'"');
  if(active&&motion.part)a+=path(d,color.chamber,outline+' '+coverAttrs('reveal-x'));
  // The numbering unambiguously shows the cavities that are included in the count.
- a+=text(integer(x+cw/2),333,String(i+1),'data-part="frame" text-anchor="middle" font-size="21" font-weight="700" style="fill:'+(active?'#342619':'#3a505b')+'"');
+ a+='<foreignObject x="'+integer(x+cw/2-14)+'" y="311" width="28" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="numBadge" aria-label="Камера '+(i+1)+'">'+(i+1)+'</div></foreignObject>';
 }
 // Sash: the light polymer walls surround its separate three cavities (not counted as frame).
 const sashD='M'+sl+' 127H'+(g0-11)+'v65H'+(g1+12)+'v-65H'+sr+'v122h-18v20H'+(sl+16)+'v-20H'+sl+'z';
@@ -109,6 +109,14 @@ function dimensions(){
  E('download').disabled=!valid;
  return{valid,w:width.value,h:height.value}
 }
+const cases={
+ cold:{label:'В комнате холодно',question:'Здравствуйте! В комнате холодно. Поможете определить, где окно теряет тепло?'},
+ noise:{label:'Слышно улицу',question:'Здравствуйте! При закрытом окне слышно улицу. Что стоит проверить и как улучшить звукоизоляцию?'},
+ draft:{label:'Дует из окна',question:'Здравствуйте! Из закрытого окна дует. Можно проверить прижим створки, уплотнения и монтажный шов до замены окна?'},
+ new:{label:'Нужно новое окно',question:'Здравствуйте! Нужно новое окно. Поможете выбрать конструкцию под мой проём и задачи?'}
+};
+const order=['cold','noise','draft'];function setCase(key,updatePriority){if(!cases[key])return;E('situation').value=key;if(updatePriority){const p=order.indexOf(key);$$('input[name=priority]').forEach((i,j)=>i.checked=p===j)}render();}
+const caseButtons=$$('button[data-q]');caseButtons.forEach((b,i)=>b.addEventListener('click',()=>{setCase(order[i],true);document.dispatchEvent(new Event('kontur:case'))}));E('situation').addEventListener('change',e=>{setCase(e.target.value,true);document.dispatchEvent(new Event('kontur:case'))});
 function render(announce=false){
  const count=Number(read('profile')),n=Number(read('panes')),part=read('part'),t=topic[part],key=n+'-'+part;
  if(last!==key){
@@ -120,14 +128,18 @@ function render(announce=false){
  for(const c of [3,5]){E('sample'+c).classList.toggle('active',c===count);$('input[name=profile][value="'+c+'"]').parentElement.querySelector('small').textContent=c===count?'В запросе':'Выбрать'}
  E('partindex').textContent=t.index;E('partname').textContent=t.name;E('parttext').textContent=t.text;E('partcaveat').textContent=t.caveat;
  E('selected-profile').textContent=(count===3?'А · 3 камеры рамы':'Б · 5 камер рамы');E('selected-panes').textContent=n+' стекла / '+(n===2?'1 камера стеклопакета':'2 камеры стеклопакета');
+ const ck=E('situation').value,cs=cases[ck],include=E('include-sample').checked;caseButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(order[i]===ck)));E('diMessage').textContent=cs.question;E('current-question').textContent=cs.question;
+ E('sample-selection').hidden=!include;$$('input[name=profile]').forEach(r=>r.parentElement.querySelector('small').textContent=r.checked?(include?'В запросе':'Выбран для просмотра'):'Выбрать');
  const dims=dimensions(),pri=$$('input[name=priority]:checked').map(x=>x.value);
  const value=(s)=>s?s+' мм':'уточнить на замере';
- const txt=['Черновик. Прошу предложить реальную оконную систему на основе условного образца.','', 'Рама: '+count+' '+(count===3?'камеры':'камер')+'. Стеклопакет: '+n+' стекла, '+(n-1)+' '+(n===2?'камера':'камеры')+'.','Ширина проёма: '+value(dims.w)+'.','Высота проёма: '+value(dims.h)+'.','',pri.length?'Особенно важно: '+pri.join('; ')+'.':'Приоритеты: уточнить при обсуждении.','', 'Уточнить совместимость рамы и стеклопакета, характеристики окна, замер, монтаж и смету.','Параметры ориентировочные. Это не заказ и не чертёж для изготовления.'].join('\n');
+ const sample='Рама: '+count+' '+(count===3?'камеры':'камер')+'. Стеклопакет: '+n+' стекла, '+(n-1)+' '+(n===2?'камера':'камеры')+'.';
+ const txt=['Черновик. Запрос мастеру по окну.','', 'Причина обращения: '+cs.label+'.','Вопрос мастеру: '+cs.question,'','Ширина проёма: '+value(dims.w)+'.','Высота проёма: '+value(dims.h)+'.','',pri.length?'Особенно важно: '+pri.join('; ')+'.':'Приоритеты: уточнить при обсуждении.','',include?(ck==='new'?'Образец для обсуждения конструкции (условный):':'Образец только на случай необходимости замены; это не рекомендация к покупке.'):'Образец: не добавлен; сначала обсудить задачу.',...(include?[sample]:[]),'','Параметры ориентировочные. Это не заказ и не чертёж для изготовления.'].join('\n');
+
  E('request-preview').textContent=dims.valid?txt:'Исправьте размер проёма, чтобы подготовить текст.';
  E('download-msg').textContent='';
  if(announce)E('live').textContent=(count===3?'Образец А, ':'Образец Б, ')+count+' '+(count===3?'камеры':'камер')+' рамы, '+n+' стекла. '+t.highlight;
 }
 document.querySelector('.drawings').addEventListener('click',event=>{const item=event.target.closest('[data-part]');if(!item)return;const input=$('input[name=part][value="'+item.dataset.part+'"]');if(input&&!input.checked)input.click()});
-$$('input').forEach(i=>i.addEventListener(i.type==='number'?'input':'change',()=>render(i.type==='radio')));
+$$('input').forEach(i=>i.addEventListener(i.type==='number'?'input':'change',()=>{if(['profile','panes'].includes(i.name))E('include-sample').checked=true;render(i.type==='radio')}));
 E('download').addEventListener('click',()=>{if(!dimensions().valid)return;const blob=new Blob([E('request-preview').textContent+'\r\n'],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kontur-zapros.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);E('download-msg').textContent='Текст запроса подготовлен.'});
 render();

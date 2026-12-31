@@ -1,0 +1,4 @@
+'use strict';(()=>{function anime(e,k,ms=320){if(!e||matchMedia('(prefers-reduced-motion: reduce)').matches)return; e.getAnimations().forEach(a=>a.cancel());e.animate(k,{duration:ms,easing:'cubic-bezier(.2,.78,.2,1)'})}
+const $r=s=>document.querySelector(s);
+document.addEventListener('kontur:case',()=>{anime($r('#diMessage'),[{opacity:.28,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}]);$r('#diStatus').textContent='Отправьте текст своему мастеру. Это демо без приёма заявок.';$r('#diFallback').hidden=true});
+$r('#diCopy').onclick=async()=>{let msg=$r('#diMessage').textContent;try{await navigator.clipboard.writeText(msg);$r('#diStatus').textContent='Скопировано. Вставьте в переписку со своим мастером.'}catch{let e=$r('#diFallback');e.hidden=false;e.value=msg;e.focus();e.select();$r('#diStatus').textContent='Текст выделен. Скопируйте его вручную.'}};})();

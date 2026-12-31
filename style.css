@@ -40,3 +40,5 @@
 }
 @keyframes material-reveal-x{from{visibility:visible;clip-path:inset(0 0 0 25%) fill-box}to{visibility:hidden;clip-path:inset(0 0 0 100%) fill-box}}
 @keyframes material-reveal-y{from{visibility:visible;clip-path:inset(25% 0 0 0) fill-box}to{visibility:hidden;clip-path:inset(100% 0 0 0) fill-box}}
+
+.filetable dd{overflow-wrap:anywhere}@media(max-width:600px){.receive{overflow-wrap:anywhere}.filetable dl>div{grid-template-columns:minmax(0,1fr);gap:4px}.filetable dt,.filetable dd{min-width:0;overflow-wrap:anywhere}.receive input{min-width:0;padding:9px}}
